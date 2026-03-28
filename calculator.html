@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Калькулятор семейного бюджета: доходы, расходы и остаток за месяц. Данные сохраняются в браузере." />
+  <title>Калькулятор — Семейный бюджет</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="logo" href="index.html">Семейный бюджет</a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="calculator.html" aria-current="page">Калькулятор</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <h1 class="page-title">Калькулятор семейного бюджета</h1>
+    <div class="subtitle">
+      Удобный расчёт доходов, расходов и остатка бюджета за месяц
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Доходы</h2>
+
+        <div class="row">
+          <label for="salary1">Зарплата 1</label>
+          <input type="number" id="salary1" placeholder="Например: 80000" min="0" />
+        </div>
+
+        <div class="row">
+          <label for="salary2">Зарплата 2</label>
+          <input type="number" id="salary2" placeholder="Например: 60000" min="0" />
+        </div>
+
+        <div class="row">
+          <label for="extraIncome">Дополнительный доход</label>
+          <input type="number" id="extraIncome" placeholder="Например: 15000" min="0" />
+        </div>
+
+        <div class="row">
+          <label for="otherIncome">Прочие поступления</label>
+          <input type="number" id="otherIncome" placeholder="Например: 5000" min="0" />
+        </div>
+
+        <div class="section-title">Комментарий</div>
+        <div class="row">
+          <label for="incomeNote">Источник / заметка</label>
+          <input type="text" id="incomeNote" placeholder="Например: премия, подработка, аренда" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Расходы</h2>
+
+        <div class="row">
+          <label for="housing">Жильё / ипотека / аренда</label>
+          <input type="number" id="housing" placeholder="Например: 30000" min="0" />
+        </div>
+
+        <div class="row">
+          <label for="utilities">Коммунальные услуги</label>
+          <input type="number" id="utilities" placeholder="Например: 7000" min="0" />
+        </div>
+
+        <div class="row">
+          <label for="food">Продукты</label>
+          <input type="number" id="food" placeholder="Например: 25000" min="0" />
+        </div>
+
+        <div class="row">
+          <label for="transport">Транспорт</label>
+          <input type="number" id="transport" placeholder="Например: 8000" min="0" />
+        </div>
+
+        <div class="row">
+          <label for="kids">Дети</label>
+          <input type="number" id="kids" placeholder="Например: 12000" min="0" />
+        </div>
+
+        <div class="row">
+          <label for="health">Здоровье / лекарства</label>
+          <input type="number" id="health" placeholder="Например: 5000" min="0" />
+        </div>
+
+        <div class="row">
+          <label for="loans">Кредиты</label>
+          <input type="number" id="loans" placeholder="Например: 10000" min="0" />
+        </div>
+
+        <div class="row">
+          <label for="entertainment">Развлечения</label>
+          <input type="number" id="entertainment" placeholder="Например: 6000" min="0" />
+        </div>
+
+        <div class="row">
+          <label for="shopping">Покупки / одежда</label>
+          <input type="number" id="shopping" placeholder="Например: 9000" min="0" />
+        </div>
+
+        <div class="row">
+          <label for="otherExpenses">Прочие расходы</label>
+          <input type="number" id="otherExpenses" placeholder="Например: 4000" min="0" />
+        </div>
+      </div>
+
+      <div class="card full-width">
+        <h2>Итоги бюджета</h2>
+
+        <div class="summary">
+          <div class="summary-box">
+            <h3>Общий доход</h3>
+            <div class="value" id="totalIncome">0 ₽</div>
+          </div>
+
+          <div class="summary-box">
+            <h3>Общие расходы</h3>
+            <div class="value" id="totalExpenses">0 ₽</div>
+          </div>
+
+          <div class="summary-box">
+            <h3>Остаток бюджета</h3>
+            <div class="value" id="balance">0 ₽</div>
+          </div>
+
+          <div class="summary-box">
+            <h3>Расходы от дохода</h3>
+            <div class="value" id="expensePercent">0%</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" onclick="calculateBudget()">Рассчитать бюджет</button>
+          <button type="button" class="btn btn-secondary" onclick="saveData()">Сохранить данные</button>
+          <button type="button" class="btn btn-danger" onclick="clearData()">Очистить всё</button>
+        </div>
+
+        <div class="note">
+          Подсказка: данные сохраняются в браузере через localStorage. Если вы откроете страницу позже на этом же устройстве и в этом же браузере, значения можно будет восстановить.
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-info">
+      <strong>Как работает этот калькулятор:</strong><br />
+      1. Введите все ежемесячные доходы семьи.<br />
+      2. Заполните основные категории расходов.<br />
+      3. Нажмите «Рассчитать бюджет» (или вводите цифры — пересчёт идёт автоматически).<br />
+      4. Вы увидите, сколько денег остаётся после расходов, или есть ли дефицит.<br />
+      5. При необходимости нажмите «Сохранить данные», чтобы не вводить всё заново.
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <a href="index.html">← На главную</a>
+  </footer>
+
+  <script src="js/calculator.js"></script>
+</body>
+</html>
