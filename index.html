@@ -6,6 +6,15 @@
   <meta name="description" content="Планируйте семейный бюджет: доходы, расходы, остаток и доля расходов. Бесплатно и без регистрации." />
   <title>Семейный бюджет — планирование финансов</title>
   <link rel="stylesheet" href="css/main.css" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -13,6 +22,16 @@
       <a class="logo" href="index.html">Семейный бюджет</a>
       <nav class="nav-links" aria-label="Основная навигация">
         <a href="#features">Возможности</a>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-pressed="false"
+          aria-label="Включить тёмную тему"
+          title="Тёмная тема"
+        >
+          🌙
+        </button>
         <a href="calculator.html" class="btn btn-primary">Открыть калькулятор</a>
       </nav>
     </div>
@@ -89,5 +108,44 @@
   <footer class="site-footer">
     Проект «Семейный бюджет» — статический сайт, <a href="calculator.html">калькулятор</a>.
   </footer>
+
+  <script>
+    (function () {
+      var storageKey = "theme";
+      var root = document.documentElement;
+      var btn = document.getElementById("themeToggle");
+      if (!btn) return;
+
+      function isDark() {
+        return root.getAttribute("data-theme") === "dark";
+      }
+
+      function syncButton() {
+        var dark = isDark();
+        btn.setAttribute("aria-pressed", dark ? "true" : "false");
+        btn.setAttribute("aria-label", dark ? "Включить светлую тему" : "Включить тёмную тему");
+        btn.title = dark ? "Светлая тема" : "Тёмная тема";
+        btn.textContent = dark ? "☀️" : "🌙";
+      }
+
+      function setTheme(dark) {
+        if (dark) {
+          root.setAttribute("data-theme", "dark");
+        } else {
+          root.removeAttribute("data-theme");
+        }
+        try {
+          localStorage.setItem(storageKey, dark ? "dark" : "light");
+        } catch (e) {}
+        syncButton();
+      }
+
+      btn.addEventListener("click", function () {
+        setTheme(!isDark());
+      });
+
+      syncButton();
+    })();
+  </script>
 </body>
 </html>
